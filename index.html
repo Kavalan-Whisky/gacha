@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#0b1026">
-<title>金光祈願 Golden Wish — 100% 五星抽卡</title>
-<meta name="description" content="原神風格抽卡網站，每一抽 100% 出金，五星機率 100%。手機請橫放螢幕遊玩。">
+<title>金光祈願 Golden Wish — 單抽 50% 出金・十連 30~60% 金</title>
+<meta name="description" content="原神風格抽卡網站：單抽 50% 出金五星，十連 30~60% 金卡（3~6 張）。手機請橫放螢幕遊玩。">
 <style>
   :root{
     --gold:#f5c542; --gold2:#ffe9a8; --gold3:#b8860b;
@@ -140,14 +140,17 @@
   .card-inner{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .65s cubic-bezier(.3,1.3,.4,1)}
   .card.flipped .card-inner{transform:rotateY(180deg)}
   .face{position:absolute;inset:0;border-radius:14px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+  .card.r5{--rc:#f5c542;--rc2:#ffe9a8}
+  .card.r4{--rc:#b388ff;--rc2:#e6d4ff}
+  .card.r3{--rc:#64b5f6;--rc2:#cfe9ff}
   .back{background:linear-gradient(160deg,#2a2f66,#141a3d 60%,#0d1030);
-    border:2px solid var(--gold);display:grid;place-items:center;
-    box-shadow:0 0 26px rgba(245,197,66,.55),inset 0 0 40px rgba(245,197,66,.25)}
-  .back .star{font-size:clamp(34px,9vh,64px);color:var(--gold);text-shadow:0 0 24px var(--gold);
+    border:2px solid var(--rc);display:grid;place-items:center;
+    box-shadow:0 0 26px var(--rc),inset 0 0 40px rgba(255,255,255,.14)}
+  .back .star{font-size:clamp(34px,9vh,64px);color:var(--rc);text-shadow:0 0 24px var(--rc);
     animation:pulse 1s ease-in-out infinite}
   @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.14)}}
-  .front{transform:rotateY(180deg);border:2px solid var(--gold);
-    box-shadow:0 0 34px rgba(245,197,66,.75),0 14px 34px rgba(0,0,0,.5);
+  .front{transform:rotateY(180deg);border:2px solid var(--rc);
+    box-shadow:0 0 34px var(--rc),0 14px 34px rgba(0,0,0,.5);
     display:flex;flex-direction:column}
   .front .art{flex:1;position:relative;display:grid;place-items:center;overflow:hidden}
   .front .art svg{height:88%;max-width:92%;filter:drop-shadow(0 8px 18px rgba(0,0,0,.45))}
@@ -157,11 +160,11 @@
   @keyframes shine{to{transform:translateX(120%)}}
   .front .info{background:linear-gradient(180deg,rgba(20,16,4,.88),rgba(10,8,2,.96));
     padding:7px 10px 9px;text-align:center;border-top:1px solid var(--line)}
-  .front .stars{color:var(--gold);letter-spacing:.18em;font-size:clamp(11px,2.4vh,16px);
-    text-shadow:0 0 10px rgba(245,197,66,.9);line-height:1.2}
+  .front .stars{color:var(--rc);letter-spacing:.18em;font-size:clamp(11px,2.4vh,16px);
+    text-shadow:0 0 10px var(--rc);line-height:1.2}
   .front .name{font-weight:900;font-size:clamp(14px,3.2vh,22px);line-height:1.2}
   #cards.ten .front .name{font-size:clamp(12px,2.6vh,18px)}
-  .front .sub{color:var(--gold2);font-size:clamp(10px,2vh,13px);font-weight:800;letter-spacing:.08em}
+  .front .sub{color:var(--rc2);font-size:clamp(10px,2vh,13px);font-weight:800;letter-spacing:.08em}
   .front .quote{color:var(--muted);font-size:clamp(10px,1.9vh,12.5px);margin-top:2px;line-height:1.4}
   #cards.ten .front .quote{display:none}
   .new-badge{position:absolute;top:8px;right:8px;z-index:2;background:#e63946;color:#fff;font-weight:900;
@@ -230,18 +233,19 @@
 
   <main>
     <section class="banner">
-      <span class="tag">限定祈願 · 每抽必出金</span>
-      <h2>天穹之歌<br><span class="gold">五星機率 100%</span></h2>
-      <p>沒有保底，因為不需要。單抽、十連，每一張都是金光閃閃的五星角色或武器——這就是歐皇的日常。</p>
+      <span class="tag">限定祈願 · 單抽 50% 出金</span>
+      <h2>天穹之歌<br><span class="gold">單抽五星 50%</span></h2>
+      <p>單抽有 50% 機率出金；十連保證 30~60% 是金卡，也就是 3~6 張五星。歐皇與否，一抽見真章。</p>
       <div class="rates" aria-label="機率公示">
-        <div class="rate"><span>★★★★★</span><div class="bar"><div class="fill" style="width:100%;background:linear-gradient(90deg,#c9930a,#ffe9a8)"></div></div><span class="pct gold-text">100%</span></div>
-        <div class="rate"><span>★★★★</span><div class="bar"><div class="fill" style="width:0;background:#b388ff"></div></div><span class="pct">0%</span></div>
-        <div class="rate"><span>★★★</span><div class="bar"><div class="fill" style="width:0;background:#64b5f6"></div></div><span class="pct">0%</span></div>
+        <div class="rate"><span>★★★★★</span><div class="bar"><div class="fill" style="width:50%;background:linear-gradient(90deg,#c9930a,#ffe9a8)"></div></div><span class="pct gold-text">50%</span></div>
+        <div class="rate"><span>★★★★</span><div class="bar"><div class="fill" style="width:30%;background:#b388ff"></div></div><span class="pct">30%</span></div>
+        <div class="rate"><span>★★★</span><div class="bar"><div class="fill" style="width:20%;background:#64b5f6"></div></div><span class="pct">20%</span></div>
+        <div class="rate" style="color:var(--gold2)"><span>十連金卡</span><div class="bar"><div class="fill" style="width:60%;background:linear-gradient(90deg,#c9930a,#ffe9a8)"></div></div><span class="pct gold-text">30~60%</span></div>
       </div>
       <div class="stats">
         <div class="stat"><b id="statPulls">0</b><span>總抽數</span></div>
         <div class="stat"><b id="statGold">0</b><span>五星數量</span></div>
-        <div class="stat"><b>100%</b><span>出金率</span></div>
+        <div class="stat"><b id="statRate">—</b><span>出金率</span></div>
         <div class="stat"><b id="statDex">0/12</b><span>圖鑑收集</span></div>
       </div>
     </section>
@@ -302,10 +306,10 @@
   <footer>
     <button class="iconbtn" id="dexBtn">📖 圖鑑</button>
     <button class="iconbtn" id="histBtn">🕘 紀錄</button>
-    <span class="foot-note">手機請橫放螢幕遊玩 · 每一抽都是五星，沒有例外</span>
+    <span class="foot-note">手機請橫放螢幕遊玩 · 單抽 50% 出金 · 十連 3~6 張金卡</span>
     <div class="pulls">
-      <button class="pull" id="pull1">祈願 ×1<small>✦ 160（無限供應）</small></button>
-      <button class="pull ten" id="pull10">祈願 ×10<small>✦ 1600 · 十張全金</small></button>
+      <button class="pull" id="pull1">祈願 ×1<small>✦ 160 · 50% 出金</small></button>
+      <button class="pull ten" id="pull10">祈願 ×10<small>✦ 1600 · 30~60% 金卡</small></button>
     </div>
   </footer>
 </div>
@@ -315,7 +319,7 @@
   <div>
     <div class="phone" aria-hidden="true"></div>
     <h2>請<span class="gold">橫放</span>螢幕遊玩</h2>
-    <p>金光祈願是橫向遊戲。把手機轉成橫向，就能開始抽卡——而且每一抽都是 <span class="gold">★★★★★ 金色五星</span>。</p>
+    <p>金光祈願是橫向遊戲。把手機轉成橫向，就能開始抽卡——單抽 50% 出金，十連保證 3~6 張 <span class="gold">★★★★★ 金色五星</span>。</p>
     <button class="rbtn primary" id="rotateFs">⛶ 全螢幕橫向開啟</button>
   </div>
 </div>
@@ -345,7 +349,7 @@
 <!-- history -->
 <div class="modal" id="histModal" role="dialog" aria-label="抽卡紀錄">
   <div class="sheet">
-    <header><h3>🕘 抽卡紀錄</h3><span class="gold-text">出金率 100%</span><div class="spacer"></div>
+    <header><h3>🕘 抽卡紀錄</h3><span class="gold-text" id="histRate"></span><div class="spacer"></div>
       <button class="iconbtn" id="clearHist">清除</button>
       <button class="iconbtn" data-close="histModal">✕</button></header>
     <div class="body" id="histBody"></div>
@@ -354,7 +358,7 @@
 
 <script>
 "use strict";
-/* ============ pool: every entry is 5-star gold. Rarity is never rolled. ============ */
+/* ============ pools by rarity. Single pull: 50% gold. Ten-pull: 30~60% gold (3-6 cards). ============ */
 const POOL = [
   {id:"liyin",  name:"璃音",   title:"星穹劍姬",   kind:"角色", element:"星", weapon:"單手劍", c1:"#7c6cf0", c2:"#241a4d", icon:"sword", quote:"「星辰為我讓路，金光為你而來。」"},
   {id:"yaoyang",name:"曜陽",   title:"日輪騎士",   kind:"角色", element:"炎", weapon:"雙手劍", c1:"#ff8a3c", c2:"#5e1600", icon:"flame", quote:"「太陽升起的地方，就是我的戰場。」"},
@@ -369,6 +373,26 @@ const POOL = [
   {id:"shenhai",name:"深海王冠",title:"五星法器",   kind:"武器", element:"水", weapon:"法器",   c1:"#7fe3ff", c2:"#06304d", icon:"wave",  quote:"「王冠之下，皆是歐皇。」"},
   {id:"yongye", name:"永夜星芒",title:"五星弓",     kind:"武器", element:"雷", weapon:"弓",     c1:"#d0a8ff", c2:"#2a0a4d", icon:"bolt",  quote:"「永夜之中，你是最亮的星。」"},
 ];
+const POOL4 = [
+  {id:"qinglan", name:"青嵐",   title:"疾風射手",   kind:"角色", element:"風", weapon:"弓",     c1:"#4fd8c8", c2:"#0b3d3a", icon:"petal", quote:"「風會把好運吹向你——大概吧。」"},
+  {id:"hongye",  name:"紅葉",   title:"秋炎術士",   kind:"角色", element:"炎", weapon:"法器",   c1:"#ff9e57", c2:"#571f00", icon:"flame", quote:"「紅葉燃盡之前，出金吧。」"},
+  {id:"bailu",   name:"白露",   title:"晨露劍士",   kind:"角色", element:"水", weapon:"單手劍", c1:"#7fd4ff", c2:"#0d3557", icon:"wave",  quote:"「露水雖小，也能折射金光。」"},
+  {id:"liuyun",  name:"流雲之刃",title:"四星單手劍", kind:"武器", element:"風", weapon:"單手劍", c1:"#b8f1e4", c2:"#14524a", icon:"sword", quote:"「行雲流水，劍走偏鋒。」"},
+  {id:"zijin",   name:"紫晶法典",title:"四星法器",   kind:"武器", element:"雷", weapon:"法器",   c1:"#cfa8ff", c2:"#38106b", icon:"bolt",  quote:"「紫晶之中，藏著未爆的金光。」"},
+  {id:"liefeng", name:"獵風長弓",title:"四星弓",     kind:"武器", element:"風", weapon:"弓",     c1:"#a8ecc8", c2:"#14402a", icon:"leaf",  quote:"「箭無虛發，除了出金這件事。」"},
+];
+const POOL3 = [
+  {id:"maoxian", name:"冒險者之劍",title:"三星單手劍",kind:"武器",element:"岩",weapon:"單手劍",c1:"#9db4d4",c2:"#2c3a57",icon:"sword",quote:"「每一位傳奇，都從三星開始。」"},
+  {id:"xuetu",   name:"學徒筆記",  title:"三星法器",  kind:"武器",element:"草",weapon:"法器",  c1:"#a9cfa0",c2:"#2e4a2a",icon:"leaf", quote:"「筆記第一頁：下次一定出金。」"},
+  {id:"tieqiang",name:"鐵尖槍",    title:"三星長柄武器",kind:"武器",element:"岩",weapon:"長柄武器",c1:"#b8c4d8",c2:"#333d52",icon:"rock",quote:"「樸實無華，但很耐用。」"},
+  {id:"liegong", name:"獵弓",      title:"三星弓",    kind:"武器",element:"風",weapon:"弓",    c1:"#c8b898",c2:"#4a3d24",icon:"petal",quote:"「打獵可以，抽卡看臉。」"},
+  {id:"xunlian", name:"訓練大劍",  title:"三星雙手劍",kind:"武器",element:"炎",weapon:"雙手劍",c1:"#d4a894",c2:"#54302a",icon:"flame",quote:"「揮一千次，就能出金——並沒有。」"},
+  {id:"lvren",   name:"旅人法杖",  title:"三星法器",  kind:"武器",element:"水",weapon:"法器",  c1:"#94b8d4",c2:"#27455e",icon:"wave", quote:"「陪你走過沒有金光的日子。」"},
+];
+POOL.forEach(p => p.rarity = 5);
+POOL4.forEach(p => p.rarity = 4);
+POOL3.forEach(p => p.rarity = 3);
+const POOLS = {5: POOL, 4: POOL4, 3: POOL3};
 const ICONS = {
   sword:'<path d="M50 4 L58 16 L54 62 L46 62 L42 16Z" fill="#fff6d8"/><rect x="34" y="62" width="32" height="6" rx="3" fill="#f5c542"/><rect x="46" y="68" width="8" height="18" rx="4" fill="#241a4d"/><circle cx="50" cy="92" r="6" fill="#f5c542"/>',
   flame:'<path d="M50 4 Q66 30 74 48 Q84 72 66 88 Q50 100 34 88 Q16 72 28 46 Q34 34 42 26 Q42 40 50 46 Q46 24 50 4Z" fill="#ffb03c"/><path d="M50 44 Q62 60 58 76 Q50 88 42 76 Q38 60 50 44Z" fill="#ffe9a8"/>',
@@ -394,15 +418,18 @@ function artSVG(item){
 
 /* ============ state ============ */
 const KEY = "golden-wish-v1";
-let state = {pulls:0, counts:{}, history:[], sound:true};
-try{ const s = JSON.parse(localStorage.getItem(KEY)); if(s && typeof s==="object") state = Object.assign(state,s); }catch(e){}
+let state = {pulls:0, golds:0, counts:{}, history:[], sound:true};
+try{ const s = JSON.parse(localStorage.getItem(KEY));
+  if(s && typeof s==="object"){ state = Object.assign(state,s);
+    if(typeof s.golds !== "number") state.golds = state.pulls; } }catch(e){}
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
 const $ = id => document.getElementById(id);
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 function refreshStats(){
   $("statPulls").textContent = state.pulls;
-  $("statGold").textContent = state.pulls;               /* every pull is gold */
+  $("statGold").textContent = state.golds;
+  $("statRate").textContent = state.pulls ? Math.round(state.golds/state.pulls*100) + "%" : "—";
   const owned = POOL.filter(p => state.counts[p.id]).length;
   $("statDex").textContent = owned + "/" + POOL.length;
   $("soundBtn").textContent = state.sound ? "🔊" : "🔇";
@@ -446,7 +473,8 @@ function tone(freq, t0, dur, vol){
   }catch(e){}
 }
 const sfxWhoosh = () => { tone(392,0,.5,.05); tone(587,.12,.5,.05); tone(880,.24,.7,.06); };
-const sfxGold   = i => { const base = 784 * Math.pow(1.059, Math.min(i,9));
+const sfxGold   = (i, rarity) => { const base = (rarity === 5 ? 784 : rarity === 4 ? 587 : 440)
+    * Math.pow(1.059, Math.min(i,9));
   tone(base,0,.55,.09); tone(base*1.335,.09,.6,.08); tone(base*2,.18,.8,.07); };
 
 /* ============ starfield background ============ */
@@ -476,9 +504,23 @@ const sfxGold   = i => { const base = 784 * Math.pow(1.059, Math.min(i,9));
 /* ============ gacha ============ */
 let busy = false, lastCount = 1, skipFn = null;
 
+function pick(pool){ return pool[Math.floor(Math.random()*pool.length)]; }
+/* Single pull: 50% gold (5★), 30% purple (4★), 20% blue (3★). */
 function drawOne(){
-  /* 100% gold: rarity is fixed at 5 stars; only which gold item is random. */
-  return POOL[Math.floor(Math.random()*POOL.length)];
+  const r = Math.random();
+  return pick(POOLS[r < 0.50 ? 5 : r < 0.80 ? 4 : 3]);
+}
+/* Ten-pull: 30~60% gold — exactly 3, 4, 5 or 6 gold cards (equally likely),
+   shuffled into the ten; the rest split 60/40 between 4★ and 3★. */
+function drawTen(){
+  const goldCount = 3 + Math.floor(Math.random()*4);
+  const rarities = Array.from({length:10}, (_,i) =>
+    i < goldCount ? 5 : (Math.random() < 0.6 ? 4 : 3));
+  for(let i = rarities.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [rarities[i], rarities[j]] = [rarities[j], rarities[i]];
+  }
+  return rarities.map(r => pick(POOLS[r]));
 }
 
 function cardHTML(item, isNew){
@@ -488,7 +530,7 @@ function cardHTML(item, isNew){
       ${isNew ? '<span class="new-badge">NEW</span>' : ''}
       <div class="art">${artSVG(item)}<div class="shine"></div></div>
       <div class="info">
-        <div class="stars">★★★★★</div>
+        <div class="stars">${"★".repeat(item.rarity)}</div>
         <div class="name">${item.name}</div>
         <div class="sub">${item.title} · ${item.element}屬性 · ${item.weapon}</div>
         <div class="quote">${item.quote}</div>
@@ -497,14 +539,17 @@ function cardHTML(item, isNew){
   </div>`;
 }
 
-function meteors(done){
+function meteors(done, best){
   const cv = $("meteors"), ctx = cv.getContext && cv.getContext("2d");
   cv.width = innerWidth; cv.height = innerHeight;
   if(reduced || !ctx){ done(); return; }
   const shots = Array.from({length:26}, (_,i) => ({
     x: cv.width*(.25+Math.random()*.95), y: -40-Math.random()*cv.height*.5,
     v: 13+Math.random()*11, delay: i*55+Math.random()*160, gold:true}));
-  /* one giant gold meteor leads, like the real thing — except here it's always gold */
+  /* one giant meteor leads, colored by the best rarity in this pull */
+  const MC = {5:["rgba(255,251,233,1)","rgba(255,201,60,.95)","rgba(245,197,66,0)","#f5c542"],
+              4:["rgba(246,238,255,1)","rgba(179,136,255,.95)","rgba(124,77,255,0)","#b388ff"],
+              3:["rgba(235,247,255,1)","rgba(100,181,246,.95)","rgba(33,150,243,0)","#64b5f6"]}[best] || null;
   shots.unshift({x: cv.width*.92, y:-60, v:19, delay:0, gold:true, big:true});
   const t0 = performance.now(); let finished = false;
   function frame(now){
@@ -519,11 +564,11 @@ function meteors(done){
       alive = true;
       const len = s.big ? 340 : 150, w = s.big ? 7 : 3;
       const grad = ctx.createLinearGradient(x,y,x+len*.72,y-len);
-      grad.addColorStop(0,"rgba(255,251,233,1)");
-      grad.addColorStop(.25,"rgba(255,201,60,.95)");
-      grad.addColorStop(1,"rgba(245,197,66,0)");
+      grad.addColorStop(0, MC[0]);
+      grad.addColorStop(.25, MC[1]);
+      grad.addColorStop(1, MC[2]);
       ctx.strokeStyle = grad; ctx.lineWidth = w; ctx.lineCap = "round";
-      ctx.shadowColor = "#f5c542"; ctx.shadowBlur = s.big ? 34 : 16;
+      ctx.shadowColor = MC[3]; ctx.shadowBlur = s.big ? 34 : 16;
       ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(x+len*.72, y-len); ctx.stroke();
       ctx.shadowBlur = 0; ctx.fillStyle = "#fffbe9";
       ctx.beginPath(); ctx.arc(x,y,s.big?6:3,0,7); ctx.fill();
@@ -540,16 +585,17 @@ async function pull(count){
   busy = true; lastCount = count;
   $("pull1").disabled = $("pull10").disabled = true;
 
-  const results = Array.from({length:count}, drawOne);
+  const results = count === 1 ? [drawOne()] : drawTen();
   const newFlags = results.map(it => {
     const isNew = !state.counts[it.id];
     state.counts[it.id] = (state.counts[it.id]||0) + 1;
     return isNew;
   });
   state.pulls += count;
+  state.golds += results.filter(it => it.rarity === 5).length;
   const now = new Date();
   results.forEach(it => state.history.unshift({
-    name: it.name, title: it.title, kind: it.kind,
+    name: it.name, title: it.title, kind: it.kind, rarity: it.rarity,
     time: now.toLocaleString("zh-TW",{hour12:false})}));
   state.history = state.history.slice(0,200);
   save(); refreshStats();
@@ -563,16 +609,20 @@ async function pull(count){
   reveal.classList.add("on");
   sfxWhoosh();
 
-  await new Promise(res => { skipFn = meteors(res); });
+  const best = Math.max(...results.map(it => it.rarity));
+  await new Promise(res => { skipFn = meteors(res, best); });
 
   const flash = $("flash");
   flash.classList.remove("go"); void flash.offsetWidth; flash.classList.add("go");
   $("revealHead").classList.add("show");
-  $("revealHead").textContent = count === 1 ? "✦ 金 光 降 臨 ✦" : "✦ 十 連 全 金 ✦";
+  const goldN = results.filter(it => it.rarity === 5).length;
+  $("revealHead").textContent = count === 10
+    ? `✦ 十 連 ${goldN} 金（${goldN*10}%）✦`
+    : best === 5 ? "✦ 金 光 降 臨 ✦" : best === 4 ? "✦ 紫 光 一 閃 ✦" : "✦ 藍 光 閃 過 ✦";
 
   const els = results.map((it,i) => {
     const d = document.createElement("div");
-    d.className = "card"; d.innerHTML = cardHTML(it, newFlags[i]);
+    d.className = "card r" + it.rarity; d.innerHTML = cardHTML(it, newFlags[i]);
     cards.appendChild(d); return d;
   });
 
@@ -581,7 +631,7 @@ async function pull(count){
     const timers = [];
     els.forEach((el,i) => {
       timers.push(setTimeout(() => el.classList.add("in"), reduced ? 0 : i*110));
-      timers.push(setTimeout(() => { el.classList.add("flipped"); sfxGold(i); },
+      timers.push(setTimeout(() => { el.classList.add("flipped"); sfxGold(i, results[i].rarity); },
         reduced ? 30 : 420 + i*300));
     });
     const total = reduced ? 120 : 420 + els.length*300 + 500;
@@ -637,16 +687,18 @@ $("dexBtn").addEventListener("click", () => {
   $("dexModal").classList.add("on");
 });
 $("histBtn").addEventListener("click", () => {
+  $("histRate").textContent = state.pulls
+    ? `出金率 ${Math.round(state.golds/state.pulls*100)}%（${state.golds}/${state.pulls}）` : "";
   $("histBody").innerHTML = state.history.length
     ? `<table><tr><th>#</th><th>名稱</th><th>稀有度</th><th>時間</th></tr>${
         state.history.map((h,i) => `<tr><td>${state.pulls - i}</td>
           <td><b>${h.name}</b> <span style="color:var(--muted)">${h.title}</span></td>
-          <td class="gold-text">★★★★★ 金</td><td>${h.time}</td></tr>`).join("")}</table>`
-    : '<div class="empty">還沒有紀錄——去抽你的第一張金卡吧 ✦</div>';
+          <td style="font-weight:900;color:${(h.rarity||5)===5 ? "var(--gold)" : (h.rarity===4 ? "#b388ff" : "#64b5f6")}">${"★".repeat(h.rarity||5)} ${(h.rarity||5)===5 ? "金" : h.rarity===4 ? "紫" : "藍"}</td><td>${h.time}</td></tr>`).join("")}</table>`
+    : '<div class="empty">還沒有紀錄——去試試 50% 出金的手氣吧 ✦</div>';
   $("histModal").classList.add("on");
 });
 $("clearHist").addEventListener("click", () => {
-  state = {pulls:0, counts:{}, history:[], sound:state.sound};
+  state = {pulls:0, golds:0, counts:{}, history:[], sound:state.sound};
   save(); refreshStats(); $("histBtn").click();
 });
 document.querySelectorAll("[data-close]").forEach(b =>
