@@ -2,7 +2,7 @@
 
 原神風格抽卡網站：**單抽 50% 出金**五星，**十連 30~60% 金卡**（保證 3~6 張五星）。
 
-🎮 線上遊玩：https://kavalan-whisky.github.io/gacha/
+🎮 線上遊玩：https://whiskyboss.github.io/gacha/
 
 ## 玩法
 
